@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>តារាង ១៥ បូក ៥ — ថ្នាក់ទី 9B (អនុវិទ្យាល័យសូទិព្វ)</title>
+  <meta name="description" content="ប្រព័ន្ធគ្រប់គ្រងទិន្នន័យ តារាង ១៥ បូក ៥ (PWA) ភ្ជាប់ផ្ទាល់ជាមួយ Google Sheet" />
+  <meta name="theme-color" content="#1B365D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="15+5 9B" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #1B365D;
+      --navy-dark: #10233F;
+      --teal: #0F766E;
+      --teal-light: #CCFBF1;
+      --blue: #1D4ED8;
+      --blue-soft: #EFF6FF;
+      --gold: #D97706;
+      --gold-soft: #FEF3C7;
+      --red: #B91C1C;
+      --red-soft: #FEE2E2;
+      --green: #15803D;
+      --green-soft: #DCFCE7;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --border: #CBD5E1;
+      --text: #0F172A;
+      --muted: #475569;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Kantumruy Pro', 'Battambang', 'Khmer OS Battambang', 'Noto Sans Khmer', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, var(--teal) 100%);
+      color: #fff;
+      padding: 14px 20px;
+      box-shadow: 0 4px 16px rgba(16, 35, 63, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+      flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 700; }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: #E2E8F0; }
+    .topbar-actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+    .btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 7px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--navy-dark); }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: #0D615A; }
+    .btn-gold { background: #F59E0B; color: #0F172A; }
+    .btn-gold:hover { background: #D97706; color: #fff; }
+    .btn-outline { background: #fff; color: var(--navy); border-color: var(--border); }
+    .btn-outline:hover { background: var(--blue-soft); border-color: var(--navy); }
+    .btn-glass { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.28); }
+    .btn-glass:hover { background: rgba(255,255,255,0.25); }
+    .btn-danger { background: var(--red-soft); color: var(--red); border-color: #FCA5A5; }
+    .btn-danger:hover { background: var(--red); color: #fff; }
+    .btn-sm { padding: 5px 9px; font-size: 12px; }
+
+    .nav-wrap {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 72px;
+      z-index: 35;
+    }
+    .nav-tabs {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      padding: 0 12px;
+      gap: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 11px 13px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--navy); background: #F8FAFC; }
+    .tab-btn.active { color: var(--navy); border-bottom-color: var(--teal); background: #F0FDFA; }
+
+    .container {
+      max-width: 1480px;
+      margin: 16px auto 48px;
+      padding: 0 16px;
+    }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .onboard-banner {
+      background: linear-gradient(90deg, #FEF3C7 0%, #FFFBEB 100%);
+      border: 1px solid #FCD34D;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .onboard-banner h3 { margin: 0 0 3px; font-size: 14.5px; color: #92400E; }
+    .onboard-banner p { margin: 0; font-size: 12.5px; color: #78350F; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .card-title { margin: 0; font-size: 15.5px; font-weight: 700; color: var(--navy); }
+    .card-sub { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      border-left: 5px solid var(--navy);
+      box-shadow: var(--shadow);
+    }
+    .kpi.teal { border-left-color: var(--teal); }
+    .kpi.gold { border-left-color: #D97706; }
+    .kpi.green { border-left-color: var(--green); }
+    .kpi-label { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+    .kpi-value { font-size: 25px; font-weight: 700; color: var(--text); margin: 4px 0 2px; }
+    .kpi-note { font-size: 12px; color: var(--muted); }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .bar-row { display: grid; grid-template-columns: 92px 1fr 70px; gap: 10px; align-items: center; margin-bottom: 9px; }
+    .bar-label { font-weight: 600; font-size: 13px; color: var(--navy); }
+    .bar-track { background: #E2E8F0; border-radius: 99px; height: 18px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; background: var(--teal); transition: width 0.35s ease; }
+    .bar-fill.a { background: #059669; }
+    .bar-fill.b { background: #0284C7; }
+    .bar-fill.c { background: #D97706; }
+    .bar-fill.d { background: #EA580C; }
+    .bar-fill.e { background: #DC2626; }
+    .bar-num { text-align: right; font-weight: 700; font-size: 12px; color: var(--text); }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    input[type="text"], input[type="number"], input[type="url"], select, textarea {
+      font-family: 'Battambang', 'Kantumruy Pro', sans-serif;
+      font-size: 13px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: #fff; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-family: 'Battambang', 'Kantumruy Pro', sans-serif; font-size: 13px; }
+    th, td { border: 1px solid #CBD5E1; padding: 7px 8px; vertical-align: middle; }
+    thead th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    thead tr.sub-hdr th { background: #2B6CB0; font-size: 12px; padding: 5px; }
+    tbody tr:nth-child(even) { background: #F8FAFC; }
+    tbody tr:hover { background: #EFF6FF; }
+    td.ctr { text-align: center; }
+
+    .matrix-table { min-width: 1450px; }
+    .matrix-table .sticky-1 { position: sticky; left: 0; z-index: 6; background: inherit; min-width: 82px; font-weight: 700; }
+    .matrix-table .sticky-2 { position: sticky; left: 82px; z-index: 6; background: inherit; min-width: 92px; }
+    .matrix-table thead .sticky-1, .matrix-table thead .sticky-2 { z-index: 12; background: var(--navy); }
+    .matrix-table tbody tr:nth-child(odd) .sticky-1, .matrix-table tbody tr:nth-child(odd) .sticky-2 { background: #FFFFFF; }
+    .matrix-table tbody tr:nth-child(even) .sticky-1, .matrix-table tbody tr:nth-child(even) .sticky-2 { background: #F8FAFC; }
+    .matrix-table td.cell-input { padding: 2px; min-width: 50px; }
+    .matrix-table td.cell-input input {
+      width: 100%; min-width: 44px; padding: 5px 2px; text-align: center;
+      border: 1px solid transparent; border-radius: 4px; background: transparent;
+      font-size: 12.5px;
+    }
+    .matrix-table td.cell-input input:focus { border-color: var(--teal); background: #F0FDFA; }
+
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 99px;
+      font-size: 11.5px; font-weight: 700; white-space: nowrap;
+    }
+    .badge-leader { background: var(--gold-soft); color: #92400E; border: 1px solid #FCD34D; }
+    .badge-member { background: #F1F5F9; color: #334155; }
+    .badge-student { background: var(--blue-soft); color: var(--blue); }
+    .badge-teacher { background: var(--teal-light); color: var(--teal); }
+    .badge-daily { background: var(--red-soft); color: var(--red); }
+    .badge-weekly { background: var(--gold-soft); color: #92400E; }
+    .badge-monthly { background: var(--green-soft); color: var(--green); }
+    .grade-A { background: #DCFCE7; color: #166534; }
+    .grade-B { background: #DBEAFE; color: #1E40AF; }
+    .grade-C { background: #FEF3C7; color: #92400E; }
+    .grade-D { background: #FFEDD5; color: #9A3412; }
+    .grade-E { background: #FEE2E2; color: #991B1B; }
+
+    .sync-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 600;
+      background: rgba(255,255,255,0.16); color: #fff;
+    }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #FBBF24; }
+    .sync-dot.ok { background: #4ADE80; }
+
+    .a4-sheet {
+      background: #fff;
+      border: 1px solid #94A3B8;
+      border-radius: 8px;
+      padding: 18px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+    }
+    .a4-head {
+      text-align: center;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .a4-head h2 { margin: 0 0 4px; font-size: 16px; color: var(--navy); }
+    .a4-head p { margin: 2px 0; font-size: 12.5px; color: #334155; }
+    .a4-table { font-size: 12px; }
+    .a4-table th, .a4-table td { padding: 4px 5px; border: 1px solid #334155; }
+    .a4-table thead th { background: #E2E8F0; color: #0F172A; position: static; }
+    .chk-box {
+      display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center;
+      border: 1px solid #64748B; border-radius: 3px; cursor: pointer; font-size: 14px; font-weight: 700;
+      user-select: none; background: #fff;
+    }
+    .chk-box.checked { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .a4-input {
+      width: 56px; text-align: center; padding: 2px 4px; font-size: 12px;
+      border: 1px solid #CBD5E1; border-radius: 4px;
+    }
+    .sig-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 22px;
+      text-align: center;
+      font-size: 12.5px;
+    }
+    .sig-space { height: 52px; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: none; align-items: center; justify-content: center;
+      z-index: 100; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 14px; max-width: 780px; width: 100%;
+      max-height: 90vh; overflow-y: auto; padding: 20px 22px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+    }
+    .modal h3 { margin: 0 0 8px; color: var(--navy); font-size: 17px; }
+    .code-box {
+      background: #0F172A; color: #E2E8F0; border-radius: 10px;
+      padding: 12px 14px; font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 11.5px; max-height: 240px; overflow: auto; white-space: pre;
+      line-height: 1.45;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select { width: 100%; }
+    .privacy-note {
+      background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 8px;
+      padding: 10px 12px; font-size: 12px; color: #1E3A8A; margin: 10px 0;
+    }
+
+    .toast {
+      position: fixed; right: 16px; bottom: 16px;
+      background: var(--navy-dark); color: #fff;
+      padding: 11px 16px; border-radius: 10px;
+      font-size: 13px; font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      z-index: 200; display: none; max-width: 90vw;
+    }
+    .toast.show { display: block; animation: fadeIn 0.2s ease; }
+
+    @media (max-width: 680px) {
+      .nav-wrap { position: static; }
+      .brand h1 { font-size: 16px; }
+      .sig-row { grid-template-columns: 1fr; gap: 10px; }
+      .sig-space { height: 32px; }
+    }
+
+    @media print {
+      body { background: #fff !important; font-size: 11px; }
+      .topbar, .nav-wrap, .no-print, .onboard-banner, .toast, .modal-backdrop { display: none !important; }
+      .container { margin: 0; padding: 0; max-width: none; }
+      .card { border: none; box-shadow: none; padding: 0; margin: 0; }
+      .a4-sheet { border: none; box-shadow: none; padding: 0; max-width: none; }
+      .a4-table th, .a4-table td { padding: 3px 4px; font-size: 10.5px; }
+      .chk-box { width: 15px; height: 15px; font-size: 11px; }
+      .chk-box.checked { background: #fff; color: #000; border-color: #000; }
+      .a4-input { border: none; border-bottom: 1px dotted #64748B; }
+      @page { size: A4 portrait; margin: 10mm; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <img src="./icons/icon-192.png" alt="15+5" class="brand-icon" />
+      <div>
+        <h1>ប្រព័ន្ធគ្រប់គ្រងទិន្នន័យ តារាង ១៥ បូក ៥</h1>
+        <p>អនុវិទ្យាល័យសូទិព្វ — ថ្នាក់ទី 9B • GitHub Pages PWA ភ្ជាប់ Google Sheet</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="sync-pill"><span class="sync-dot" id="syncDot"></span><span id="syncText">រក្សាទុកក្នុង Browser</span></span>
+      <button class="btn btn-teal" id="installAppBtn" style="display:none;" onclick="installPWA()">📲 ដំឡើង App</button>
+      <button class="btn btn-glass" onclick="pullFromSheet()">⬇ ទាញពី Sheet</button>
+      <button class="btn btn-gold" onclick="pushToSheet()">⬆ រក្សាទុកទៅ Sheet</button>
+      <button class="btn btn-glass" onclick="openModal('gsModal')">⚙ ភ្ជាប់ Sheet</button>
+    </div>
+  </div>
+</header>
+
+<div class="nav-wrap">
+  <nav class="nav-tabs" id="navTabs">
+    <button class="tab-btn active" data-tab="dashboard">📊 ផ្ទាំងនាយក_Dashboard</button>
+    <button class="tab-btn" data-tab="students">👥 បញ្ជីសិស្ស_9B</button>
+    <button class="tab-btn" data-tab="groups">🗂 ឧបសម្ព័ន្ធ_១.១_ក្រុម១៥+៥</button>
+    <button class="tab-btn" data-tab="a4">🖨 សន្លឹកបោះពុម្ព_A4</button>
+    <button class="tab-btn" data-tab="summary">📅 ទិន្នន័យសរុប_១៥+៥</button>
+    <button class="tab-btn" data-tab="tracking">✅ ឧបសម្ព័ន្ធ_២.១_តាមដានក្រុម</button>
+    <button class="tab-btn" data-tab="report">📄 ឧបសម្ព័ន្ធ_៣.១_របាយការណ៍សាលា</button>
+  </nav>
+</div>
+
+<main class="container">
+
+  <div class="onboard-banner no-print" id="onboardBanner" style="display:none;">
+    <div>
+      <h3>🔐 ទិន្នន័យសិស្សមិនត្រូវបានបញ្ចូលជាប់ក្នុង GitHub ទេ (ដើម្បីការពារឯកជនភាពសិស្ស)</h3>
+      <p>សូមភ្ជាប់ Google Sheet Web App URL ដើម្បីទាញបញ្ជីសិស្សពិតរបស់អ្នក ឬបិទភ្ជាប់ (Paste) ពី Excel ដោយផ្ទាល់។</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <button class="btn btn-primary btn-sm" onclick="openModal('gsModal')">⚙ ភ្ជាប់ Google Sheet</button>
+      <button class="btn btn-teal btn-sm" onclick="openModal('pasteModal')">📋 Paste បញ្ជីសិស្ស</button>
+    </div>
+  </div>
+
+  <!-- 1. DASHBOARD -->
+  <section class="tab-panel active" id="tab-dashboard">
+    <div class="kpi-grid" id="kpiGrid"></div>
+    <div class="dash-grid">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">របាយនិទ្ទេសសិស្សថ្នាក់ទី 9B</h2>
+            <p class="card-sub">គណនាស្វ័យប្រវត្តិពីផ្ទាំង បញ្ជីសិស្ស_9B</p>
+          </div>
+        </div>
+        <div id="gradeBars"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">វឌ្ឍនភាពបញ្ចូលទិន្នន័យ ១០ ខែ (វិច្ឆិកា – សីហា)</h2>
+            <p class="card-sub">ចំនួនក្រុមដែលបានបញ្ចូលទិន្នន័យ (ក ឬ ខ) / ២០ ក្រុម</p>
+          </div>
+        </div>
+        <div id="monthBars"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">សង្ខេបរចនាសម្ព័ន្ធក្រុមសិស្សទាំង ២០</h2>
+          <p class="card-sub">បែងចែកតាមផ្នែក និងកាលកំណត់រាយការណ៍</p>
+        </div>
+        <button class="btn btn-teal btn-sm" onclick="switchTab('a4')">🖨 បើកសន្លឹកបោះពុម្ព A4</button>
+      </div>
+      <div id="freqSummary"></div>
+    </div>
+  </section>
+
+  <!-- 2. STUDENTS_9B -->
+  <section class="tab-panel" id="tab-students">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">បញ្ជីឈ្មោះសិស្សថ្នាក់ទី 9B — អនុវិទ្យាល័យសូទិព្វ</h2>
+          <p class="card-sub">ត្រូវគ្នាជាមួយផ្ទាំង <strong>បញ្ជីសិស្ស_9B</strong> (ជួរទី 3 ជាក្បាលតារាង, ទិន្នន័យជួរ 4+)</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button class="btn btn-teal btn-sm" onclick="openAddStudent()">+ បន្ថែមសិស្ស</button>
+          <button class="btn btn-outline btn-sm" onclick="openModal('pasteModal')">📋 Paste ពី Excel</button>
+          <button class="btn btn-gold btn-sm" onclick="autoAssignSnakeDraft()">⚡ បែងចែកក្រុម (Snake Draft)</button>
+          <button class="btn btn-outline btn-sm" onclick="exportStudentsCSV()">⬇ CSV</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <input type="text" id="stuSearch" placeholder="ស្វែងរកឈ្មោះ ឬអត្តលេខ..." style="min-width:210px;" oninput="renderStudents()" />
+        <select id="stuGenderFilter" onchange="renderStudents()">
+          <option value="">ភេទទាំងអស់</option>
+          <option value="ប្រុស">ប្រុស</option>
+          <option value="ស្រី">ស្រី</option>
+        </select>
+        <select id="stuGradeFilter" onchange="renderStudents()">
+          <option value="">និទ្ទេសទាំងអស់</option>
+          <option value="A">A</option><option value="B">B</option>
+          <option value="C">C</option><option value="D">D</option><option value="E">E</option>
+        </select>
+        <select id="stuRoleFilter" onchange="renderStudents()">
+          <option value="">តួនាទីទាំងអស់</option>
+          <option value="ប្រធាន">ប្រធានក្រុម ★</option>
+          <option value="សមាជិក">សមាជិក</option>
+        </select>
+        <select id="stuGroupFilter" onchange="renderStudents()"><option value="">ក្រុមទាំងអស់ (1–20)</option></select>
+        <span id="stuCountInfo" style="margin-left:auto;font-weight:600;color:var(--navy);"></span>
+      </div>
+      <div class="table-wrap" style="max-height:580px;">
+        <table>
+          <thead>
+            <tr>
+              <th>ល.រ</th>
+              <th>អត្តលេខ</th>
+              <th>គោត្តនាម និងនាម</th>
+              <th>ភេទ</th>
+              <th>ពិន្ទុខែចុងក្រោយ</th>
+              <th>និទ្ទេស</th>
+              <th>ក្រុមទទួលខុសត្រូវ (Auto)</th>
+              <th>តួនាទីក្នុងក្រុម (Auto)</th>
+              <th>សកម្មភាព</th>
+            </tr>
+          </thead>
+          <tbody id="stuTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. APPENDIX 1.1 GROUPS -->
+  <section class="tab-panel" id="tab-groups">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">ឧបសម្ព័ន្ធ ១.១ ៖ បញ្ជីឈ្មោះក្រុមសិស្ស ១៥ បូក ៥ ថ្នាក់ទី 9B</h2>
+          <p class="card-sub">ឈ្មោះប្រធាន និងសមាជិកត្រូវបានទាញយកស្វ័យប្រវត្តិពី <strong>បញ្ជីសិស្ស_9B</strong></p>
+        </div>
+        <div class="toolbar" style="margin:0;">
+          <select id="grpSectionFilter" onchange="renderGroups()">
+            <option value="">ផ្នែកទាំងអស់ (២០ ក្រុម)</option>
+            <option value="អំពីសិស្ស">អំពីសិស្ស (១៥ ក្រុម)</option>
+            <option value="អំពីគ្រូមុខវិជ្ជា">អំពីគ្រូមុខវិជ្ជា (៥ ក្រុម)</option>
+          </select>
+          <select id="grpFreqFilter" onchange="renderGroups()">
+            <option value="">កាលកំណត់ទាំងអស់</option>
+            <option value="ប្រចាំថ្ងៃ">ប្រចាំថ្ងៃ</option>
+            <option value="ប្រចាំសប្តាហ៍">ប្រចាំសប្តាហ៍</option>
+            <option value="ប្រចាំខែ">ប្រចាំខែ</option>
+          </select>
+          <button class="btn btn-outline btn-sm" onclick="exportGroupsCSV()">⬇ CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ក្រុម</th>
+              <th>តារាង</th>
+              <th>ផ្នែក</th>
+              <th>ភារកិច្ចរបស់ក្រុមសិស្ស</th>
+              <th>កាលកំណត់</th>
+              <th>ប្រធានក្រុម (Auto)</th>
+              <th>សមាជិកក្រុម (Auto)</th>
+              <th>ចំនួននាក់</th>
+              <th>សន្លឹក A4</th>
+            </tr>
+          </thead>
+          <tbody id="grpTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. A4 PRINTABLE SHEET -->
+  <section class="tab-panel" id="tab-a4">
+    <div class="card no-print">
+      <div class="toolbar" style="margin:0;justify-content:space-between;">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <label style="font-weight:700;color:var(--navy);">ជ្រើសរើសក្រុម៖</label>
+          <select id="a4GroupSelect" onchange="renderA4()"></select>
+          <label style="font-weight:700;color:var(--navy);">ខែ៖</label>
+          <select id="a4MonthSelect" onchange="renderA4()"></select>
+          <label style="font-weight:700;color:var(--navy);">ឆ្នាំ៖</label>
+          <input type="text" id="a4YearInput" value="២០២៦" style="width:82px;" oninput="renderA4()" />
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn btn-teal btn-sm" onclick="applyA4TotalsToSummary()">📥 បញ្ចូលសរុបទៅ ទិន្នន័យសរុប_១៥+៥</button>
+          <button class="btn btn-outline btn-sm" onclick="clearA4MonthChecks()">↺ សម្អាតធីកខែនេះ</button>
+          <button class="btn btn-primary btn-sm" onclick="window.print()">🖨 បោះពុម្ពក្រដាស A4</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="a4-sheet" id="a4PrintArea">
+      <div class="a4-head">
+        <h2 id="a4Title"></h2>
+        <p id="a4Duty"></p>
+        <p id="a4Team"></p>
+      </div>
+      <div class="table-wrap" style="border:none;">
+        <table class="a4-table">
+          <thead>
+            <tr>
+              <th style="width:36px;">ល.រ</th>
+              <th>គោត្តនាម និងនាមសិស្ស</th>
+              <th style="width:48px;">ភេទ</th>
+              <th style="width:58px;">សប្តាហ៍ ១</th>
+              <th style="width:58px;">សប្តាហ៍ ២</th>
+              <th style="width:58px;">សប្តាហ៍ ៣</th>
+              <th style="width:58px;">សប្តាហ៍ ៤</th>
+              <th style="width:118px;" id="a4HdrA"></th>
+              <th style="width:118px;" id="a4HdrB"></th>
+            </tr>
+          </thead>
+          <tbody id="a4Tbody"></tbody>
+          <tfoot>
+            <tr style="background:#EFF6FF;font-weight:700;">
+              <td colspan="7" style="text-align:right;padding-right:10px;">
+                📌 សរុបប្រចាំខែ (ប្រធានក្រុមបូកលេខទីនេះ រួចហុចជូនគ្រូបន្ទុកថ្នាក់បញ្ចូលក្នុងប្រព័ន្ធ)៖
+              </td>
+              <td class="ctr" id="a4FootA">0</td>
+              <td class="ctr" id="a4FootB">0</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <div class="sig-row">
+        <div>
+          <strong>ហត្ថលេខាប្រធានក្រុម</strong>
+          <div class="sig-space"></div>
+          <div id="a4SigLeader">...............................</div>
+        </div>
+        <div>
+          <strong>បានពិនិត្យដោយប្រធានក្រុមប្រឹក្សាសិស្ស</strong>
+          <div class="sig-space"></div>
+          <div>...............................</div>
+        </div>
+        <div>
+          <strong>គ្រូបន្ទុកថ្នាក់</strong>
+          <div class="sig-space"></div>
+          <div>...............................</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MONTHLY SUMMARY 15+5 -->
+  <section class="tab-panel" id="tab-summary">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">ទិន្នន័យសរុបប្រចាំខែ តារាង ១៥ បូក ៥ — ថ្នាក់ទី 9B</h2>
+          <p class="card-sub">ត្រូវគ្នាជាមួយផ្ទាំង <strong>ទិន្នន័យសរុប_១៥+៥</strong> (A1:X23 • ១០ ខែ វិច្ឆិកា – សីហា • តារាង ក និង ខ)</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <select id="sumMonthFocus" onchange="renderSummary()">
+            <option value="all">បង្ហាញទាំង ១០ ខែ</option>
+          </select>
+          <button class="btn btn-outline btn-sm" onclick="exportSummaryCSV()">⬇ Export CSV</button>
+          <button class="btn btn-danger btn-sm" onclick="resetSummaryData()">↺ សម្អាតលេខសរុប</button>
+        </div>
+      </div>
+      <div class="table-wrap" style="max-height:600px;">
+        <table class="matrix-table" id="sumTable">
+          <thead id="sumThead"></thead>
+          <tbody id="sumTbody"></tbody>
+          <tfoot id="sumTfoot"></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. TRACKING (APPENDIX 2.1) -->
+  <section class="tab-panel" id="tab-tracking">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">ឧបសម្ព័ន្ធ ២.១ ៖ តារាងតាមដានការបញ្ជូនរបាយការណ៍ក្រុមទាំង ២០</h2>
+          <p class="card-sub">គណនាដោយស្វ័យប្រវត្តិពីទិន្នន័យដែលបានបញ្ចូលក្នុងផ្ទាំង <strong>ទិន្នន័យសរុប_១៥+៥</strong></p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="exportTrackingCSV()">⬇ Export CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ក្រុម</th>
+              <th>តារាង</th>
+              <th>ប្រធានក្រុម</th>
+              <th>កាលកំណត់</th>
+              <th>ខែដែលបានបញ្ជូន (/១០)</th>
+              <th>សរុបសូចនាករ (ក)</th>
+              <th>សរុបសូចនាករ (ខ)</th>
+              <th>ស្ថានភាព</th>
+            </tr>
+          </thead>
+          <tbody id="trkTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SCHOOL REPORT (APPENDIX 3.1) -->
+  <section class="tab-panel" id="tab-report">
+    <div class="card no-print" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <label style="font-weight:700;color:var(--navy);">រាយការណ៍ប្រចាំ៖</label>
+        <select id="repMonthSelect" onchange="renderReport()">
+          <option value="all">សរុបប្រចាំឆ្នាំសិក្សា (ទាំង ១០ ខែ)</option>
+        </select>
+        <input type="text" id="repTeacherName" placeholder="ឈ្មោះគ្រូបន្ទុកថ្នាក់..." oninput="renderReport()" />
+        <input type="text" id="repPrincipalName" placeholder="ឈ្មោះនាយក/នាយិកា..." oninput="renderReport()" />
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="window.print()">🖨 បោះពុម្ពរបាយការណ៍សាលា</button>
+    </div>
+    <div class="a4-sheet" id="reportArea"></div>
+  </section>
+
+</main>
+
+<!-- Student Add/Edit Modal -->
+<div class="modal-backdrop" id="stuModal">
+  <div class="modal" style="max-width:560px;">
+    <h3 id="stuModalTitle">បន្ថែម / កែប្រែព័ត៌មានសិស្ស</h3>
+    <input type="hidden" id="editStuIndex" />
+    <div class="form-grid" style="margin-top:12px;">
+      <div class="field"><label>អត្តលេខ</label><input type="text" id="fId" /></div>
+      <div class="field"><label>គោត្តនាម និងនាម</label><input type="text" id="fName" /></div>
+      <div class="field"><label>ភេទ</label><select id="fGender"><option value="ប្រុស">ប្រុស</option><option value="ស្រី">ស្រី</option></select></div>
+      <div class="field"><label>ពិន្ទុខែចុងក្រោយ</label><input type="number" id="fScore" step="0.5" oninput="autoCalcGrade()" /></div>
+      <div class="field"><label>និទ្ទេស</label><select id="fGrade"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
+      <div class="field"><label>ក្រុមទទួលខុសត្រូវ</label><select id="fGroup"></select></div>
+      <div class="field"><label>តួនាទីក្នុងក្រុម</label><select id="fRole"><option value="ប្រធានក្រុម ★">ប្រធានក្រុម ★</option><option value="សមាជិក">សមាជិក</option></select></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px;">
+      <button class="btn btn-outline" onclick="closeModal('stuModal')">បោះបង់</button>
+      <button class="btn btn-primary" onclick="saveStudent()">💾 រក្សាទុក</button>
+    </div>
+  </div>
+</div>
+
+<!-- Bulk Paste Modal -->
+<div class="modal-backdrop" id="pasteModal">
+  <div class="modal">
+    <h3>📋 បិទភ្ជាប់បញ្ជីសិស្សពី Excel / Google Sheet</h3>
+    <p style="color:var(--muted);font-size:13px;margin:0 0 10px;">
+      សូម Copy ជួរឈរតាមលំដាប់៖ <code>ល.រ | អត្តលេខ | គោត្តនាម និងនាម | ភេទ | ពិន្ទុខែចុងក្រោយ | និទ្ទេស</code> (អាចមាន ឬគ្មានជួរក្រុម/តួនាទី) រួច Paste ខាងក្រោម៖
+    </p>
+    <textarea id="pasteInput" rows="10" style="width:100%;" placeholder="1&#9;3260022466&#9;ឈ្មោះសិស្សគំរូ&#9;ប្រុស&#9;35&#9;C"></textarea>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;">
+      <label style="font-size:12.5px;"><input type="checkbox" id="pasteReplace" checked /> ជំនួសបញ្ជីសិស្សចាស់ទាំងអស់</label>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-outline" onclick="closeModal('pasteModal')">បោះបង់</button>
+        <button class="btn btn-teal" onclick="importPastedStudents()">✅ នាំចូលទិន្នន័យ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Google Sheet Sync & Backup Modal -->
+<div class="modal-backdrop" id="gsModal">
+  <div class="modal">
+    <h3>⚙ ភ្ជាប់ Google Sheet «តារាង១៥ បូក ៥» និងបម្រុងទុក</h3>
+    <div class="privacy-note">
+      <strong>🔒 សុវត្ថិភាពទិន្នន័យ៖</strong> Web App URL ត្រូវបានរក្សាទុកតែក្នុង Browser របស់អ្នក (<code>localStorage</code>) ប៉ុណ្ណោះ <strong>កុំបិទភ្ជាប់ URL នេះចូលក្នុងឯកសារ GitHub</strong> ជាសាធារណៈឱ្យសោះ។
+    </div>
+    <div class="field" style="margin-bottom:10px;">
+      <label>Google Apps Script Web App URL (ត្រូវបញ្ចប់ដោយ <code>/exec</code>)</label>
+      <input type="url" id="gsUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+      <button class="btn btn-primary btn-sm" onclick="saveGsUrl()">💾 រក្សាទុក URL</button>
+      <button class="btn btn-teal btn-sm" onclick="pullFromSheet()">⬇ ទាញទិន្នន័យពី Sheet</button>
+      <button class="btn btn-gold btn-sm" onclick="pushToSheet()">⬆ រក្សាទុកទៅ Sheet</button>
+      <button class="btn btn-outline btn-sm" onclick="exportBackupJSON()">💾 Backup JSON</button>
+      <label class="btn btn-outline btn-sm" style="cursor:pointer;">📂 Restore JSON<input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(event)" /></label>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px;">
+      <strong style="font-size:13px;color:var(--navy);">កូដ <code>Code.gs</code> សម្រាប់ Google Apps Script (JavaScript សុទ្ធ)</strong>
+      <button class="btn btn-outline btn-sm" onclick="copyAppsScript()">📋 ចម្លងកូដ Code.gs</button>
+    </div>
+    <div class="code-box" id="appsScriptBox"></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:14px;">
+      <button class="btn btn-outline" onclick="closeModal('gsModal')">បិទ</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'table_15_plus_5_sotheip_9B_gh_v1';
+const GS_URL_KEY  = 'table_15_plus_5_gs_url_gh_v1';
+const MONTHS = ['វិច្ឆិកា','ធ្នូ','មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា'];
+
+// គ្មានទិន្នន័យសិស្សពិតនៅក្នុងកូដ GitHub ទេ ដើម្បីការពារឯកជនភាពសិស្ស!
+// សូមភ្ជាប់ Google Sheet Web App URL ដើម្បីទាញបញ្ជីសិស្ស ៥២ នាក់របស់អ្នក។
+const INITIAL_STUDENTS = [];
+
+const INITIAL_GROUPS = [
+  {group:"ក្រុមទី 1",table:"តារាងទី១",section:"អំពីសិស្ស",duty:"សិស្សមិនបានចូលប្រើអាប់ស្វ័យសិក្សា និងធ្វើលំហាត់មុនពេលរៀនផ្ទាល់",freq:"ប្រចាំសប្តាហ៍",indA:"មិនចូលប្រើអាប់ស្វ័យសិក្សា",indB:"មិនធ្វើលំហាត់មុនរៀន"},
+  {group:"ក្រុមទី 2",table:"តារាងទី២",section:"អំពីសិស្ស",duty:"អ្នកអាណាព្យាបាលសិស្សរៀនយឺត/លឿន ដែលគ្រូបានទំនាក់ទំនង និងសុំយោបល់",freq:"ប្រចាំសប្តាហ៍",indA:"អាណាព្យាបាលសិស្សយឺតបានជួប",indB:"អាណាព្យាបាលសិស្សលឿនបានជួប"},
+  {group:"ក្រុមទី 3",table:"តារាងទី៣",section:"អំពីសិស្ស",duty:"សិស្សមករៀនយឺត និងអវត្តមាន (ទាំងរៀនផ្ទាល់ និងអនឡាញ)",freq:"ប្រចាំថ្ងៃ",indA:"ចំនួនដងមករៀនយឺត (ក)",indB:"ចំនួនដងអវត្តមាន (ខ)"},
+  {group:"ក្រុមទី 4",table:"តារាងទី៤",section:"អំពីសិស្ស",duty:"គ្រូមុខវិជ្ជាមកបង្រៀនយឺត និងអវត្តមាន (ផ្ទាល់ និងអនឡាញ)",freq:"ប្រចាំថ្ងៃ",indA:"គ្រូមកបង្រៀនយឺត (ក)",indB:"គ្រូអវត្តមាន (ខ)"},
+  {group:"ក្រុមទី 5",table:"តារាងទី៥",section:"អំពីសិស្ស",duty:"សិស្សអនុវត្តវិញ្ញាសាអត្តពលកម្ម និងកីឡា (មាន/គ្មានគ្រូដឹកនាំ)",freq:"ប្រចាំខែ",indA:"អនុវត្តអត្តពលកម្ម (ក)",indB:"អនុវត្តកីឡា (ខ)"},
+  {group:"ក្រុមទី 6",table:"តារាងទី៦",section:"អំពីសិស្ស",duty:"សិស្សកែលម្អបរិស្ថានផ្ទះ និងដាំដើមឈើ (ផ្ទះ/សាលា/សហគមន៍)",freq:"ប្រចាំខែ",indA:"កែលម្អបរិស្ថានផ្ទះ (ក)",indB:"ចំនួនដើមឈើបានដាំ (ខ-ឃ)"},
+  {group:"ក្រុមទី 7",table:"តារាងទី៧",section:"អំពីសិស្ស",duty:"សិស្សរៀនគម្រោងស្រាវជ្រាវ និងបំណិនជីវិតមូលដ្ឋានគ្រួសារ",freq:"ប្រចាំខែ",indA:"រៀនជាគម្រោងស្រាវជ្រាវ (ក)",indB:"បំណិនជីវិតគ្រួសារ (ខ)"},
+  {group:"ក្រុមទី 8",table:"តារាងទី៨",section:"អំពីសិស្ស",duty:"សិស្សចេះប្រើបច្ចេកវិទ្យាឌីជីថល តេស្តតាមអាប់ និងផលិតវីដេអូ",freq:"ប្រចាំខែ",indA:"ប្រើអាប់/តេស្តស្តង់ដា (ក-ខ)",indB:"ចេះផលិតវីដេអូ YouTube (គ)"},
+  {group:"ក្រុមទី 9",table:"តារាងទី៩",section:"អំពីសិស្ស",duty:"សិស្សរៀនភាសាបរទេស ចំនួនម៉ោង និងកម្រិតសមត្ថភាព",freq:"ប្រចាំខែ",indA:"បានរៀនភាសាបរទេស (ក)",indB:"ម៉ោងរៀន/សប្តាហ៍ (ខ)"},
+  {group:"ក្រុមទី 10",table:"តារាងទី១០",section:"អំពីសិស្ស",duty:"សិស្សមានផែនការរៀនសូត្រឆ្នាំ និងពិនិត្យផ្ទៀងផ្ទាត់ប្រចាំខែ",freq:"ប្រចាំខែ",indA:"មានផែនការរៀនឆ្នាំ (ក)",indB:"បានផ្ទៀងផ្ទាត់ប្រចាំខែ (ខ)"},
+  {group:"ក្រុមទី 11",table:"តារាងទី១១",section:"អំពីសិស្ស",duty:"សិស្សពិនិត្យខ្សោយគំហើញ/ស្តាប់ ដោះស្រាយឧបករណ៍ និងតាមដាន",freq:"ប្រចាំខែ",indA:"បានពិនិត្យភ្នែក/ត្រចៀក (ក)",indB:"ទទួលឧបករណ៍ប្រើប្រាស់ (ខ)"},
+  {group:"ក្រុមទី 12",table:"តារាងទី១២",section:"អំពីសិស្ស",duty:"សិស្សទទួលអាហារូបករណ៍ វត្តមាន លទ្ធផល និងការការពារបោះបង់",freq:"ប្រចាំខែ",indA:"សិស្សអាហារូបករណ៍សរុប (ក)",indB:"រៀនទៀងទាត់/លទ្ធផលកើន (ខ-គ)"},
+  {group:"ក្រុមទី 13",table:"តារាងទី១៣",section:"អំពីសិស្ស",duty:"សិស្សរងអំពើហិង្សា (ពាក្យសម្តី/រាងកាយ) និងជំនួយអាហារូបត្ថម្ភ",freq:"ប្រចាំសប្តាហ៍",indA:"ករណីរងអំពើហិង្សា (ក-ជ)",indB:"សិស្សត្រូវជួយអាហារូបត្ថម្ភ"},
+  {group:"ក្រុមទី 14",table:"តារាងទី១៤",section:"អំពីសិស្ស",duty:"គ្រូផ្តល់ព័ត៌មានត្រឡប់ពីអាប់ និងស្តាប់សំណូមពរសិស្សលើការបង្រៀន",freq:"ប្រចាំខែ",indA:"ទទួលព័ត៌មានត្រឡប់ពីគ្រូ (ក)",indB:"បានប្រាប់សំណូមពរគ្រូ (ខ)"},
+  {group:"ក្រុមទី 15",table:"តារាងទី១៥",section:"អំពីសិស្ស",duty:"សិស្សមានសៀវភៅសិក្សាគោលគ្រប់ និងប្រើសម្រាប់ស្វ័យសិក្សា",freq:"ប្រចាំសប្តាហ៍",indA:"ខ្វះសៀវភៅ/សម្ភារៈសិក្សា",indB:"ប្រើសៀវភៅស្វ័យសិក្សា (ខ)"},
+  {group:"ក្រុមទី 16",table:"បន្ថែមទី១",section:"អំពីគ្រូមុខវិជ្ជា",duty:"ផ្សព្វផ្សាយលទ្ធផលសិក្សាកើនឡើង/ថយចុះ តាមគ្រូមុខវិជ្ជាពីអាប់",freq:"ប្រចាំខែ",indA:"មុខវិជ្ជាលទ្ធផលកើនឡើង",indB:"មុខវិជ្ជាលទ្ធផលថយចុះ"},
+  {group:"ក្រុមទី 17",table:"បន្ថែមទី២",section:"អំពីគ្រូមុខវិជ្ជា",duty:"គ្រូដឹកនាំប្រកួតក្រុមឆ្នើម (អំណាន គិតលេខ ប្រកបពាក្យ រូបមន្ត...)",freq:"ប្រចាំខែ",indA:"ចំនួនដងប្រកួតថ្នាក់រៀន",indB:"ចំនួនក្រុមឆ្នើមបានជ្រើស"},
+  {group:"ក្រុមទី 18",table:"បន្ថែមទី៣",section:"អំពីគ្រូមុខវិជ្ជា",duty:"ប្រភេទសម្ភារៈឧបទេសដែលគ្រូណែនាំឱ្យសិស្សអនុវត្ត",freq:"ប្រចាំខែ",indA:"គ្រូប្រើសម្ភារៈឧបទេស",indB:"ប្រភេទសម្ភារៈបានប្រើ"},
+  {group:"ក្រុមទី 19",table:"បន្ថែមទី៤",section:"អំពីគ្រូមុខវិជ្ជា",duty:"ចំនួនម៉ោង និងមេរៀនដែលគ្រូណែនាំរៀបចំគម្រោងស្រាវជ្រាវ",freq:"ប្រចាំខែ",indA:"ចំនួនម៉ោងណែនាំគម្រោង",indB:"ចំនួនមេរៀនបានអនុវត្ត"},
+  {group:"ក្រុមទី 20",table:"បន្ថែមទី៥",section:"អំពីគ្រូមុខវិជ្ជា",duty:"សំណួរ លំហាត់ ចំណោទដែលគ្រូជួយសិស្សផលិត និងប្តូរគ្នាដោះស្រាយ",freq:"ប្រចាំខែ",indA:"ចំនួនសំណួរ/លំហាត់ផលិត",indB:"លំហាត់ល្អបំផុតបានផ្ញើ"}
+];
+
+const APPS_SCRIPT_CODE = "// =========================================================================\n// កូដ Google Apps Script (Code.gs) សម្រាប់តភ្ជាប់ជាមួយ App លើ GitHub Pages\n// ចំណាំសំខាន់៖ ដាក់តែកូដនេះប៉ុណ្ណោះក្នុង Code.gs (កុំដាក់កូដ <!DOCTYPE html>!)\n// =========================================================================\n\nconst SH = {\n  students: 'បញ្ជីសិស្ស_9B',\n  groups:   'ឧបសម្ព័ន្ធ_១.១_ក្រុម១៥+៥',\n  a4:       'សន្លឹកបោះពុម្ព_A4',\n  summary:  'ទិន្នន័យសរុប_១៥+៥',\n  dash:     'ផ្ទាំងនាយក_Dashboard',\n  track:    'ឧបសម្ព័ន្ធ_២.១_តាមដានក្រុម',\n  report:   'ឧបសម្ព័ន្ធ_៣.១_របាយការណ៍សាលា'\n};\n\nfunction doGet(e) {\n  return ContentService\n    .createTextOutput(JSON.stringify(getAllData()))\n    .setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction getAllData() {\n  const ss = SpreadsheetApp.getActiveSpreadsheet();\n  const res = { ok: true, students: [], groups: [], summary: {} };\n\n  // 1) អានផ្ទាំង បញ្ជីសិស្ស_9B (ក្បាលជួរទី 3, ទិន្នន័យជួរ 4+)\n  const wsS = ss.getSheetByName(SH.students);\n  if (wsS && wsS.getLastRow() >= 4) {\n    const vals = wsS.getRange(4, 1, wsS.getLastRow() - 3, 8).getValues();\n    res.students = vals.filter(function(r) { return r[2]; }).map(function(r, i) {\n      return {\n        no: Number(r[0]) || i + 1,\n        id: String(r[1] || '').trim(),\n        name: String(r[2] || '').replace(/\\u200b/g, '').trim(),\n        gender: String(r[3] || '').trim(),\n        score: Number(r[4]) || 0,\n        grade: String(r[5] || '').trim(),\n        group: String(r[6] || '').trim(),\n        role: String(r[7] || '').trim()\n      };\n    });\n  }\n\n  // 2) អានផ្ទាំង ឧបសម្ព័ន្ធ_១.១_ក្រុម១៥+៥ និង ទិន្នន័យសរុប_១៥+៥\n  const wsG = ss.getSheetByName(SH.groups);\n  const wsM = ss.getSheetByName(SH.summary);\n  if (wsG && wsG.getLastRow() >= 4) {\n    const gVals = wsG.getRange(4, 1, Math.min(20, wsG.getLastRow() - 3), 8).getValues();\n    const mVals = (wsM && wsM.getLastRow() >= 4)\n      ? wsM.getRange(4, 1, Math.min(20, wsM.getLastRow() - 3), 24).getValues()\n      : [];\n\n    res.groups = gVals.map(function(r, i) {\n      return {\n        group: String(r[0] || '').trim(),\n        table: String(r[1] || '').trim(),\n        section: String(r[2] || '').trim(),\n        duty: String(r[3] || '').trim(),\n        freq: String(r[4] || '').trim(),\n        indA: mVals[i] ? String(mVals[i][2] || '').trim() : '',\n        indB: mVals[i] ? String(mVals[i][3] || '').trim() : ''\n      };\n    });\n\n    mVals.forEach(function(r) {\n      const key = String(r[0] || '').trim();\n      if (!key) return;\n      res.summary[key] = r.slice(4, 24).map(function(v) { return v === '' ? '' : v; });\n    });\n  }\n\n  return res;\n}\n\nfunction doPost(e) {\n  if (!e || !e.postData || !e.postData.contents) {\n    return ContentService\n      .createTextOutput(JSON.stringify({ ok: false, error: 'Empty payload' }))\n      .setMimeType(ContentService.MimeType.JSON);\n  }\n\n  const payload = JSON.parse(e.postData.contents);\n  const ss = SpreadsheetApp.getActiveSpreadsheet();\n\n  // 1) រក្សាទុក បញ្ជីសិស្ស_9B (ការពារកុំឱ្យលុបបញ្ជីចាស់បើផ្ញើ array ទទេដោយច្រឡំ)\n  if (Array.isArray(payload.students) && (payload.students.length > 0 || payload.allowEmpty === true)) {\n    const wsS = ss.getSheetByName(SH.students) || ss.insertSheet(SH.students);\n    const oldLast = wsS.getLastRow();\n    if (oldLast >= 4) wsS.getRange(4, 1, oldLast - 3, 8).clearContent();\n    const rows = payload.students.map(function(s, i) {\n      return [i + 1, s.id, s.name, s.gender, s.score, s.grade, s.group, s.role];\n    });\n    if (rows.length) wsS.getRange(4, 1, rows.length, 8).setValues(rows);\n  }\n\n  // 2) រក្សាទុក ទិន្នន័យសរុប_១៥+៥ (កូឡោន A..X = 24 កូឡោន)\n  if (Array.isArray(payload.groups) && payload.summary) {\n    const wsM = ss.getSheetByName(SH.summary) || ss.insertSheet(SH.summary);\n    const rows = payload.groups.map(function(g) {\n      const rawArr = Array.isArray(payload.summary[g.group]) ? payload.summary[g.group] : [];\n      const padded = [];\n      for (let i = 0; i < 20; i++) {\n        padded.push(rawArr[i] === undefined || rawArr[i] === null ? '' : rawArr[i]);\n      }\n      return [g.group, g.table, g.indA, g.indB].concat(padded);\n    });\n    if (rows.length) wsM.getRange(4, 1, rows.length, 24).setValues(rows);\n  }\n\n  // 3) ធ្វើបច្ចុប្បន្នភាព ឧបសម្ព័ន្ធ_១.១_ក្រុម១៥+៥\n  if (Array.isArray(payload.groups) && Array.isArray(payload.students) && payload.students.length > 0) {\n    const wsG = ss.getSheetByName(SH.groups) || ss.insertSheet(SH.groups);\n    const rows = payload.groups.map(function(g) {\n      const mems = payload.students.filter(function(s) { return s.group === g.group; });\n      const leaderObj = mems.find(function(s) { return String(s.role).indexOf('ប្រធាន') !== -1; });\n      const others = mems.filter(function(s) { return s !== leaderObj; }).map(function(s) { return s.name; }).join(' , ');\n      return [\n        g.group, g.table, g.section, g.duty, g.freq,\n        leaderObj ? (leaderObj.name + ' (' + leaderObj.grade + ')') : '',\n        others,\n        mems.length\n      ];\n    });\n    if (rows.length) wsG.getRange(4, 1, rows.length, 8).setValues(rows);\n  }\n\n  // 4) ធ្វើបច្ចុប្បន្នភាព ឧបសម្ព័ន្ធ_២.១_តាមដានក្រុម\n  if (Array.isArray(payload.tracking)) {\n    const wsT = ss.getSheetByName(SH.track) || ss.insertSheet(SH.track);\n    wsT.clearContents();\n    wsT.getRange(1, 1, 1, 8).setValues([\n      ['ក្រុម', 'តារាង', 'ប្រធានក្រុម', 'កាលកំណត់', 'ខែបានបញ្ជូន (/១០)', 'សរុប (ក)', 'សរុប (ខ)', 'ស្ថានភាព']\n    ]);\n    if (payload.tracking.length) wsT.getRange(2, 1, payload.tracking.length, 8).setValues(payload.tracking);\n  }\n\n  // 5) ធ្វើបច្ចុប្បន្នភាព ផ្ទាំងនាយក_Dashboard\n  if (Array.isArray(payload.dashboard) && payload.dashboard.length) {\n    const wsD = ss.getSheetByName(SH.dash) || ss.insertSheet(SH.dash);\n    wsD.clearContents();\n    wsD.getRange(1, 1, payload.dashboard.length, 2).setValues(payload.dashboard);\n  }\n\n  // 6) ធ្វើបច្ចុប្បន្នភាព ឧបសម្ព័ន្ធ_៣.១_របាយការណ៍សាលា\n  if (Array.isArray(payload.reportRows) && payload.reportRows.length) {\n    const wsR = ss.getSheetByName(SH.report) || ss.insertSheet(SH.report);\n    wsR.clearContents();\n    wsR.getRange(1, 1, payload.reportRows.length, 6).setValues(payload.reportRows);\n  }\n\n  return ContentService\n    .createTextOutput(JSON.stringify({ ok: true, updatedAt: new Date().toISOString() }))\n    .setMimeType(ContentService.MimeType.JSON);\n}";
+
+let deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const btn = document.getElementById('installAppBtn');
+  if (btn) btn.style.display = 'inline-flex';
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  const btn = document.getElementById('installAppBtn');
+  if (btn) btn.style.display = 'none';
+  showToast('បានដំឡើងកម្មវិធី តារាង ១៥ បូក ៥ រួចរាល់!');
+});
+
+function installPWA() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.finally(() => { deferredInstallPrompt = null; });
+  } else {
+    alert('នៅលើ iPhone/Safari សូមចុច Share → Add to Home Screen។');
+  }
+}
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed.students) && Array.isArray(parsed.groups)) {
+        return {
+          students: parsed.students,
+          groups: parsed.groups,
+          summary: parsed.summary || {},
+          a4Checks: parsed.a4Checks || {}
+        };
+      }
+    }
+  } catch (e) {}
+  return {
+    students: JSON.parse(JSON.stringify(INITIAL_STUDENTS)),
+    groups: JSON.parse(JSON.stringify(INITIAL_GROUPS)),
+    summary: {},
+    a4Checks: {}
+  };
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function getGroupMembers(groupName) {
+  const list = state.students.filter(s => s.group === groupName);
+  const leader = list.find(s => String(s.role).includes('ប្រធាន')) || null;
+  const members = list.filter(s => s !== leader);
+  return { list, leader, members };
+}
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#39;');
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function switchTab(tabName) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
+  if (tabName === 'dashboard') renderDashboard();
+  if (tabName === 'students') renderStudents();
+  if (tabName === 'groups') renderGroups();
+  if (tabName === 'a4') renderA4();
+  if (tabName === 'summary') renderSummary();
+  if (tabName === 'tracking') renderTracking();
+  if (tabName === 'report') renderReport();
+}
+
+function initUI() {
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+  const grpOpts = state.groups.map(g => `<option value="${escapeHtml(g.group)}">${escapeHtml(g.group)} (${escapeHtml(g.table)})</option>`).join('');
+  document.getElementById('stuGroupFilter').innerHTML = `<option value="">ក្រុមទាំងអស់ (1–20)</option>` + grpOpts;
+  document.getElementById('fGroup').innerHTML = grpOpts;
+  document.getElementById('a4GroupSelect').innerHTML = grpOpts;
+
+  const monOpts = MONTHS.map((m, i) => `<option value="${i}">${m}</option>`).join('');
+  document.getElementById('a4MonthSelect').innerHTML = monOpts;
+  document.getElementById('sumMonthFocus').innerHTML = `<option value="all">បង្ហាញទាំង ១០ ខែ</option>` + monOpts;
+  document.getElementById('repMonthSelect').innerHTML = `<option value="all">សរុបប្រចាំឆ្នាំសិក្សា (ទាំង ១០ ខែ)</option>` + monOpts;
+
+  document.getElementById('appsScriptBox').textContent = APPS_SCRIPT_CODE;
+  const savedUrl = localStorage.getItem(GS_URL_KEY) || '';
+  document.getElementById('gsUrlInput').value = savedUrl;
+  updateSyncStatus(!!savedUrl, savedUrl ? 'បានភ្ជាប់ URL Sheet' : 'រក្សាទុកក្នុង Browser');
+
+  renderAll();
+  if (savedUrl && state.students.length === 0) {
+    pullFromSheet(true);
+  }
+}
+
+function renderAll() {
+  document.getElementById('onboardBanner').style.display = state.students.length === 0 ? 'flex' : 'none';
+  renderDashboard();
+  renderStudents();
+  renderGroups();
+  renderA4();
+  renderSummary();
+  renderTracking();
+  renderReport();
+}
+
+function updateSyncStatus(ok, text) {
+  document.getElementById('syncDot').classList.toggle('ok', ok);
+  document.getElementById('syncText').textContent = text;
+}
+
+/* 1. DASHBOARD */
+function renderDashboard() {
+  const total = state.students.length;
+  const male = state.students.filter(s => s.gender === 'ប្រុស').length;
+  const female = state.students.filter(s => s.gender === 'ស្រី').length;
+  const leaders = state.students.filter(s => String(s.role).includes('ប្រធាន')).length;
+  const avg = total ? (state.students.reduce((a, b) => a + (Number(b.score) || 0), 0) / total) : 0;
+  const passCount = state.students.filter(s => ['A','B','C','D'].includes(s.grade)).length;
+
+  let filledCells = 0;
+  state.groups.forEach(g => {
+    const arr = state.summary[g.group] || [];
+    for (let m = 0; m < 10; m++) {
+      if ((arr[m*2] !== undefined && arr[m*2] !== '') || (arr[m*2+1] !== undefined && arr[m*2+1] !== '')) filledCells++;
+    }
+  });
+  const totalSlots = state.groups.length * 10;
+  const pct = totalSlots ? Math.round((filledCells / totalSlots) * 100) : 0;
+
+  document.getElementById('kpiGrid').innerHTML = `
+    <div class="kpi"><div class="kpi-label">សិស្សសរុប (ថ្នាក់ទី 9B)</div><div class="kpi-value">${total} នាក់</div><div class="kpi-note">ប្រុស ${male} • ស្រី ${female}</div></div>
+    <div class="kpi teal"><div class="kpi-label">ក្រុមសិស្ស ១៥+៥</div><div class="kpi-value">${state.groups.length} ក្រុម</div><div class="kpi-note">ប្រធាន ${leaders} • សមាជិក ${Math.max(0, total - leaders)}</div></div>
+    <div class="kpi green"><div class="kpi-label">សិស្សជាប់ (A–D)</div><div class="kpi-value">${passCount} នាក់</div><div class="kpi-note">${total ? ((passCount/total)*100).toFixed(1) : 0}% នៃសិស្សសរុប</div></div>
+    <div class="kpi gold"><div class="kpi-label">ពិន្ទុមធ្យមខែចុងក្រោយ</div><div class="kpi-value">${avg.toFixed(2)}</div><div class="kpi-note">ទិន្នន័យបញ្ចូលរួច៖ ${filledCells}/${totalSlots} (${pct}%)</div></div>
+  `;
+
+  const grades = ['A','B','C','D','E'];
+  document.getElementById('gradeBars').innerHTML = grades.map(gr => {
+    const c = state.students.filter(s => s.grade === gr).length;
+    const w = total ? Math.round((c / total) * 100) : 0;
+    return `<div class="bar-row"><div class="bar-label">និទ្ទេស ${gr}</div><div class="bar-track"><div class="bar-fill ${gr.toLowerCase()}" style="width:${w}%"></div></div><div class="bar-num">${c} (${w}%)</div></div>`;
+  }).join('');
+
+  document.getElementById('monthBars').innerHTML = MONTHS.map((m, i) => {
+    let done = 0;
+    state.groups.forEach(g => {
+      const arr = state.summary[g.group] || [];
+      if ((arr[i*2] !== undefined && arr[i*2] !== '') || (arr[i*2+1] !== undefined && arr[i*2+1] !== '')) done++;
+    });
+    const w = state.groups.length ? Math.round((done / state.groups.length) * 100) : 0;
+    return `<div class="bar-row"><div class="bar-label">${m}</div><div class="bar-track"><div class="bar-fill" style="width:${w}%"></div></div><div class="bar-num">${done}/${state.groups.length}</div></div>`;
+  }).join('');
+
+  const cStu = state.groups.filter(g => g.section === 'អំពីសិស្ស').length;
+  const cTch = state.groups.filter(g => g.section === 'អំពីគ្រូមុខវិជ្ជា').length;
+  const cDay = state.groups.filter(g => g.freq === 'ប្រចាំថ្ងៃ').length;
+  const cWk  = state.groups.filter(g => g.freq === 'ប្រចាំសប្តាហ៍').length;
+  const cMo  = state.groups.filter(g => g.freq === 'ប្រចាំខែ').length;
+  document.getElementById('freqSummary').innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+      <span class="badge badge-student" style="font-size:13px;padding:6px 12px;">ផ្នែកអំពីសិស្ស៖ ${cStu} ក្រុម</span>
+      <span class="badge badge-teacher" style="font-size:13px;padding:6px 12px;">ផ្នែកអំពីគ្រូមុខវិជ្ជា៖ ${cTch} ក្រុម</span>
+      <span class="badge badge-daily" style="font-size:13px;padding:6px 12px;">ប្រចាំថ្ងៃ៖ ${cDay} ក្រុម</span>
+      <span class="badge badge-weekly" style="font-size:13px;padding:6px 12px;">ប្រចាំសប្តាហ៍៖ ${cWk} ក្រុម</span>
+      <span class="badge badge-monthly" style="font-size:13px;padding:6px 12px;">ប្រចាំខែ៖ ${cMo} ក្រុម</span>
+    </div>`;
+}
+
+/* 2. STUDENTS */
+function renderStudents() {
+  const q = document.getElementById('stuSearch').value.trim().toLowerCase();
+  const fg = document.getElementById('stuGenderFilter').value;
+  const fgr = document.getElementById('stuGradeFilter').value;
+  const fro = document.getElementById('stuRoleFilter').value;
+  const fgrp = document.getElementById('stuGroupFilter').value;
+
+  const filtered = state.students.map((s, idx) => ({ s, idx })).filter(({ s }) => {
+    if (q && !(String(s.name).toLowerCase().includes(q) || String(s.id).toLowerCase().includes(q))) return false;
+    if (fg && s.gender !== fg) return false;
+    if (fgr && s.grade !== fgr) return false;
+    if (fro && !String(s.role).includes(fro)) return false;
+    if (fgrp && s.group !== fgrp) return false;
+    return true;
+  });
+
+  document.getElementById('stuCountInfo').textContent = `បង្ហាញ ${filtered.length} / ${state.students.length} នាក់`;
+
+  document.getElementById('stuTbody').innerHTML = filtered.map(({ s, idx }) => `
+    <tr>
+      <td class="ctr">${s.no || idx + 1}</td>
+      <td class="ctr">${escapeHtml(s.id)}</td>
+      <td style="font-weight:600;">${escapeHtml(s.name)}</td>
+      <td class="ctr">${escapeHtml(s.gender)}</td>
+      <td class="ctr">${s.score}</td>
+      <td class="ctr"><span class="badge grade-${escapeHtml(s.grade)}">${escapeHtml(s.grade)}</span></td>
+      <td class="ctr">${escapeHtml(s.group)}</td>
+      <td class="ctr"><span class="badge ${String(s.role).includes('ប្រធាន') ? 'badge-leader' : 'badge-member'}">${escapeHtml(s.role)}</span></td>
+      <td class="ctr" style="white-space:nowrap;">
+        <button class="btn btn-outline btn-sm" onclick="openEditStudent(${idx})">✎</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteStudent(${idx})">✕</button>
+      </td>
+    </tr>
+  `).join('') || `<tr><td colspan="9" class="ctr" style="padding:24px;color:var(--muted);">មិនទាន់មានទិន្នន័យសិស្ស — សូមចុច «⬇ ទាញពី Sheet» ឬ «📋 Paste ពី Excel»</td></tr>`;
+}
+
+function autoCalcGrade() {
+  const sc = Number(document.getElementById('fScore').value) || 0;
+  let g = 'E';
+  if (sc >= 45) g = 'A';
+  else if (sc >= 40) g = 'B';
+  else if (sc >= 35) g = 'C';
+  else if (sc >= 30) g = 'D';
+  document.getElementById('fGrade').value = g;
+}
+
+function openAddStudent() {
+  document.getElementById('stuModalTitle').textContent = 'បន្ថែមសិស្សថ្មី';
+  document.getElementById('editStuIndex').value = '-1';
+  document.getElementById('fId').value = '';
+  document.getElementById('fName').value = '';
+  document.getElementById('fGender').value = 'ប្រុស';
+  document.getElementById('fScore').value = 25;
+  document.getElementById('fGrade').value = 'E';
+  document.getElementById('fGroup').value = state.groups[0].group;
+  document.getElementById('fRole').value = 'សមាជិក';
+  openModal('stuModal');
+}
+
+function openEditStudent(idx) {
+  const s = state.students[idx];
+  document.getElementById('stuModalTitle').textContent = 'កែប្រែព័ត៌មានសិស្ស';
+  document.getElementById('editStuIndex').value = String(idx);
+  document.getElementById('fId').value = s.id;
+  document.getElementById('fName').value = s.name;
+  document.getElementById('fGender').value = s.gender;
+  document.getElementById('fScore').value = s.score;
+  document.getElementById('fGrade').value = s.grade;
+  document.getElementById('fGroup').value = s.group;
+  document.getElementById('fRole').value = s.role;
+  openModal('stuModal');
+}
+
+function saveStudent() {
+  const idx = Number(document.getElementById('editStuIndex').value);
+  const name = document.getElementById('fName').value.replace(/\u200b/g,'').trim();
+  if (!name) return alert('សូមបញ្ចូលគោត្តនាម និងនាមសិស្ស!');
+  const obj = {
+    no: idx >= 0 ? state.students[idx].no : state.students.length + 1,
+    id: document.getElementById('fId').value.trim(),
+    name,
+    gender: document.getElementById('fGender').value,
+    score: Number(document.getElementById('fScore').value) || 0,
+    grade: document.getElementById('fGrade').value,
+    group: document.getElementById('fGroup').value,
+    role: document.getElementById('fRole').value
+  };
+  if (idx >= 0) state.students[idx] = obj;
+  else state.students.push(obj);
+  state.students.forEach((s, i) => s.no = i + 1);
+  saveState();
+  closeModal('stuModal');
+  renderAll();
+  showToast('បានរក្សាទុកព័ត៌មានសិស្សរួចរាល់!');
+}
+
+function deleteStudent(idx) {
+  if (!confirm(`តើអ្នកចង់លុបសិស្ស "${state.students[idx].name}" ឬ?`)) return;
+  state.students.splice(idx, 1);
+  state.students.forEach((s, i) => s.no = i + 1);
+  saveState();
+  renderAll();
+  showToast('បានលុបសិស្សរួចរាល់!');
+}
+
+function importPastedStudents() {
+  const raw = document.getElementById('pasteInput').value.trim();
+  if (!raw) return alert('សូម Paste ទិន្នន័យជាមុនសិន!');
+  const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const imported = [];
+  lines.forEach((line, i) => {
+    const cols = line.includes('\t') ? line.split('\t') : line.split(',');
+    if (cols.length < 3) return;
+    if (cols[2].includes('គោត្តនាម')) return;
+    const score = parseFloat(cols[4]) || 0;
+    const g = (cols[5] || '').trim() || (score >= 45 ? 'A' : score >= 40 ? 'B' : score >= 35 ? 'C' : score >= 30 ? 'D' : 'E');
+    imported.push({
+      no: i + 1,
+      id: (cols[1] || '').trim(),
+      name: (cols[2] || '').replace(/\u200b/g,'').trim(),
+      gender: (cols[3] || 'ប្រុស').trim(),
+      score,
+      grade: g,
+      group: (cols[6] || state.groups[i % state.groups.length].group).trim(),
+      role: (cols[7] || 'សមាជិក').trim()
+    });
+  });
+  if (!imported.length) return alert('មិនអាចអានទិន្នន័យបានទេ សូមពិនិត្យទម្រង់ជួរឈរ!');
+  if (document.getElementById('pasteReplace').checked) state.students = imported;
+  else state.students.push(...imported);
+  state.students.forEach((s, i) => s.no = i + 1);
+  saveState();
+  closeModal('pasteModal');
+  renderAll();
+  showToast(`បាននាំចូលសិស្សចំនួន ${imported.length} នាក់!`);
+}
+
+function autoAssignSnakeDraft() {
+  if (!state.students.length) return alert('មិនទាន់មានទិន្នន័យសិស្សសម្រាប់បែងចែកទេ!');
+  if (!confirm('តើអ្នកចង់បែងចែកក្រុមទាំង ២០ ស្វ័យប្រវត្តិ (ពិន្ទុខ្ពស់ទៅទាប៖ Snake Draft) ឬ?')) return;
+  const sorted = state.students.map((s, i) => ({ s, i }))
+    .sort((a, b) => (b.s.score - a.s.score) || (a.i - b.i));
+  const numG = state.groups.length;
+  sorted.forEach((item, rank) => {
+    const pass = Math.floor(rank / numG);
+    const pos = rank % numG;
+    const gIdx = (pass % 2 === 0) ? pos : (numG - 1 - pos);
+    item.s.group = state.groups[gIdx].group;
+    item.s.role = rank < numG ? 'ប្រធានក្រុម ★' : 'សមាជិក';
+  });
+  saveState();
+  renderAll();
+  showToast('បានបែងចែកក្រុមទាំង ២០ ស្វ័យប្រវត្តិរួចរាល់!');
+}
+
+/* 3. GROUPS */
+function renderGroups() {
+  const sec = document.getElementById('grpSectionFilter').value;
+  const frq = document.getElementById('grpFreqFilter').value;
+  const rows = state.groups.filter(g => (!sec || g.section === sec) && (!frq || g.freq === frq));
+  document.getElementById('grpTbody').innerHTML = rows.map(g => {
+    const { list, leader, members } = getGroupMembers(g.group);
+    const fCls = g.freq === 'ប្រចាំថ្ងៃ' ? 'badge-daily' : (g.freq === 'ប្រចាំសប្តាហ៍' ? 'badge-weekly' : 'badge-monthly');
+    const leaderTxt = leader ? `${leader.name} (${leader.grade})` : '—';
+    const memTxt = members.map(m => m.name).join(' , ') || '—';
+    return `
+      <tr>
+        <td class="ctr" style="font-weight:700;white-space:nowrap;">${escapeHtml(g.group)}</td>
+        <td class="ctr" style="white-space:nowrap;">${escapeHtml(g.table)}</td>
+        <td class="ctr"><span class="badge ${g.section === 'អំពីសិស្ស' ? 'badge-student' : 'badge-teacher'}">${escapeHtml(g.section)}</span></td>
+        <td>${escapeHtml(g.duty)}</td>
+        <td class="ctr"><span class="badge ${fCls}">${escapeHtml(g.freq)}</span></td>
+        <td style="font-weight:600;color:var(--navy);white-space:nowrap;">${escapeHtml(leaderTxt)}</td>
+        <td>${escapeHtml(memTxt)}</td>
+        <td class="ctr" style="font-weight:700;">${list.length}</td>
+        <td class="ctr"><button class="btn btn-outline btn-sm" data-group="${escapeHtml(g.group)}" onclick="openA4ForGroup(this.dataset.group)">🖨 A4</button></td>
+      </tr>`;
+  }).join('');
+}
+
+function openA4ForGroup(gName) {
+  document.getElementById('a4GroupSelect').value = gName;
+  switchTab('a4');
+}
+
+/* 4. A4 PRINTABLE SHEET */
+function a4Key() {
+  const g = document.getElementById('a4GroupSelect').value || state.groups[0].group;
+  const mIdx = Number(document.getElementById('a4MonthSelect').value) || 0;
+  return `${g}|${mIdx}`;
+}
+
+function studentKey(s, idx) {
+  return s.id ? String(s.id) : `__row_${idx}`;
+}
+
+function renderA4() {
+  const gName = document.getElementById('a4GroupSelect').value || state.groups[0].group;
+  const mIdx = Number(document.getElementById('a4MonthSelect').value) || 0;
+  const yr = document.getElementById('a4YearInput').value || '២០២៦';
+  const g = state.groups.find(x => x.group === gName) || state.groups[0];
+  const { leader, members } = getGroupMembers(g.group);
+  const leaderTxt = leader ? `${leader.name} (${leader.grade})` : '....................';
+  const memTxt = members.map(m => m.name).join(' , ') || '....................';
+
+  document.getElementById('a4Title').textContent = `សន្លឹកកត់ត្រាទិន្នន័យក្រដាស — ${g.group} (${g.table}) | ថ្នាក់ទី 9B`;
+  document.getElementById('a4Duty').textContent = `ភារកិច្ច៖ ${g.duty}   |   កាលកំណត់៖ ${g.freq}`;
+  document.getElementById('a4Team').textContent = `ប្រធានក្រុម៖ ${leaderTxt}   |   សមាជិក៖ ${memTxt}   |   ខែ៖ ${MONTHS[mIdx]} ឆ្នាំ ${yr}`;
+  document.getElementById('a4HdrA').innerHTML = `សរុប (ក)<br><span style="font-weight:400;font-size:11px;">${escapeHtml(g.indA)}</span>`;
+  document.getElementById('a4HdrB').innerHTML = `សរុប (ខ)<br><span style="font-weight:400;font-size:11px;">${escapeHtml(g.indB)}</span>`;
+  document.getElementById('a4SigLeader').textContent = leader ? leader.name : '...............................';
+
+  const key = a4Key();
+  const bucket = state.a4Checks[key] || {};
+  let sumA = 0, sumB = 0;
+
+  if (!state.students.length) {
+    document.getElementById('a4Tbody').innerHTML = `<tr><td colspan="9" class="ctr" style="padding:20px;color:var(--muted);">មិនទាន់មានបញ្ជីសិស្ស — សូមទាញពី Google Sheet ឬបន្ថែមសិស្សក្នុងផ្ទាំង បញ្ជីសិស្ស_9B</td></tr>`;
+    document.getElementById('a4FootA').textContent = '0';
+    document.getElementById('a4FootB').textContent = '0';
+    return;
+  }
+
+  document.getElementById('a4Tbody').innerHTML = state.students.map((s, idx) => {
+    const sKey = studentKey(s, idx);
+    const rec = bucket[sKey] || { w: [0,0,0,0], a: '', b: '' };
+    sumA += Number(rec.a) || 0;
+    sumB += Number(rec.b) || 0;
+    const wkCells = [0,1,2,3].map(wi => {
+      const checked = rec.w[wi] ? 'checked' : '';
+      return `<td class="ctr"><span class="chk-box ${checked}" data-sk="${escapeHtml(sKey)}" data-wi="${wi}" onclick="toggleA4Check(this.dataset.sk, Number(this.dataset.wi))">${rec.w[wi] ? '✓' : ''}</span></td>`;
+    }).join('');
+    return `
+      <tr>
+        <td class="ctr">${s.no || idx + 1}</td>
+        <td>${escapeHtml(s.name)}</td>
+        <td class="ctr">${escapeHtml(s.gender)}</td>
+        ${wkCells}
+        <td class="ctr"><input class="a4-input" type="number" min="0" value="${escapeHtml(rec.a)}" data-sk="${escapeHtml(sKey)}" onchange="setA4Val(this.dataset.sk,'a',this.value)" /></td>
+        <td class="ctr"><input class="a4-input" type="number" min="0" value="${escapeHtml(rec.b)}" data-sk="${escapeHtml(sKey)}" onchange="setA4Val(this.dataset.sk,'b',this.value)" /></td>
+      </tr>`;
+  }).join('');
+
+  document.getElementById('a4FootA').textContent = sumA;
+  document.getElementById('a4FootB').textContent = sumB;
+}
+
+function toggleA4Check(sKey, wIdx) {
+  const key = a4Key();
+  if (!state.a4Checks[key]) state.a4Checks[key] = {};
+  if (!state.a4Checks[key][sKey]) state.a4Checks[key][sKey] = { w: [0,0,0,0], a: '', b: '' };
+  state.a4Checks[key][sKey].w[wIdx] = state.a4Checks[key][sKey].w[wIdx] ? 0 : 1;
+  saveState();
+  renderA4();
+}
+
+function setA4Val(sKey, field, val) {
+  const key = a4Key();
+  if (!state.a4Checks[key]) state.a4Checks[key] = {};
+  if (!state.a4Checks[key][sKey]) state.a4Checks[key][sKey] = { w: [0,0,0,0], a: '', b: '' };
+  state.a4Checks[key][sKey][field] = val === '' ? '' : Number(val);
+  saveState();
+  let sumA = 0, sumB = 0;
+  state.students.forEach((s, idx) => {
+    const r = (state.a4Checks[key] || {})[studentKey(s, idx)];
+    if (r) { sumA += Number(r.a) || 0; sumB += Number(r.b) || 0; }
+  });
+  document.getElementById('a4FootA').textContent = sumA;
+  document.getElementById('a4FootB').textContent = sumB;
+}
+
+function applyA4TotalsToSummary() {
+  const gName = document.getElementById('a4GroupSelect').value;
+  const mIdx = Number(document.getElementById('a4MonthSelect').value);
+  const sumA = Number(document.getElementById('a4FootA').textContent) || 0;
+  const sumB = Number(document.getElementById('a4FootB').textContent) || 0;
+  if (!state.summary[gName]) state.summary[gName] = Array(20).fill('');
+  state.summary[gName][mIdx * 2] = sumA;
+  state.summary[gName][mIdx * 2 + 1] = sumB;
+  saveState();
+  renderSummary();
+  renderDashboard();
+  renderTracking();
+  showToast(`បានបញ្ចូលសរុប (${sumA} / ${sumB}) ទៅ ${gName} ខែ${MONTHS[mIdx]}!`);
+}
+
+function clearA4MonthChecks() {
+  if (!confirm('សម្អាតទិន្នន័យធីកក្នុងសន្លឹក A4 សម្រាប់ក្រុម និងខែនេះ?')) return;
+  delete state.a4Checks[a4Key()];
+  saveState();
+  renderA4();
+}
+
+/* 5. SUMMARY 15+5 */
+function renderSummary() {
+  const focus = document.getElementById('sumMonthFocus').value;
+  const monthIndices = focus === 'all' ? MONTHS.map((_, i) => i) : [Number(focus)];
+
+  document.getElementById('sumThead').innerHTML = `
+    <tr>
+      <th rowspan="2" class="sticky-1">ក្រុម</th>
+      <th rowspan="2" class="sticky-2">តារាង</th>
+      <th rowspan="2" style="min-width:170px;">សូចនាករ (ក)</th>
+      <th rowspan="2" style="min-width:170px;">សូចនាករ (ខ)</th>
+      ${monthIndices.map(i => `<th colspan="2">${MONTHS[i]}</th>`).join('')}
+      <th colspan="2">សរុប</th>
+    </tr>
+    <tr class="sub-hdr">
+      ${monthIndices.map(() => `<th>ក</th><th>ខ</th>`).join('')}
+      <th>ក</th><th>ខ</th>
+    </tr>`;
+
+  const colTotals = Array(20).fill(0);
+  let grandA = 0, grandB = 0;
+
+  document.getElementById('sumTbody').innerHTML = state.groups.map(g => {
+    const arr = state.summary[g.group] || Array(20).fill('');
+    let rowA = 0, rowB = 0;
+    const cells = monthIndices.map(mi => {
+      const va = arr[mi*2] ?? '';
+      const vb = arr[mi*2+1] ?? '';
+      if (va !== '' && !isNaN(Number(va))) { rowA += Number(va); colTotals[mi*2] += Number(va); }
+      if (vb !== '' && !isNaN(Number(vb))) { rowB += Number(vb); colTotals[mi*2+1] += Number(vb); }
+      return `
+        <td class="cell-input"><input type="text" value="${escapeHtml(va)}" data-group="${escapeHtml(g.group)}" data-col="${mi*2}" onchange="setSumVal(this.dataset.group, Number(this.dataset.col), this.value)" /></td>
+        <td class="cell-input"><input type="text" value="${escapeHtml(vb)}" data-group="${escapeHtml(g.group)}" data-col="${mi*2+1}" onchange="setSumVal(this.dataset.group, Number(this.dataset.col), this.value)" /></td>`;
+    }).join('');
+    grandA += rowA; grandB += rowB;
+    return `
+      <tr>
+        <td class="sticky-1 ctr">${escapeHtml(g.group)}</td>
+        <td class="sticky-2 ctr">${escapeHtml(g.table)}</td>
+        <td style="font-size:12px;">${escapeHtml(g.indA)}</td>
+        <td style="font-size:12px;">${escapeHtml(g.indB)}</td>
+        ${cells}
+        <td class="ctr" style="background:#EFF6FF;font-weight:700;">${rowA}</td>
+        <td class="ctr" style="background:#ECFDF5;font-weight:700;">${rowB}</td>
+      </tr>`;
+  }).join('');
+
+  document.getElementById('sumTfoot').innerHTML = `
+    <tr style="background:#DBEAFE;font-weight:700;">
+      <td colspan="4" class="ctr">សរុបរួមប្រចាំខែ (ក / ខ)</td>
+      ${monthIndices.map(mi => `<td class="ctr">${colTotals[mi*2]}</td><td class="ctr">${colTotals[mi*2+1]}</td>`).join('')}
+      <td class="ctr">${grandA}</td>
+      <td class="ctr">${grandB}</td>
+    </tr>`;
+}
+
+function setSumVal(gName, colIdx, val) {
+  if (!state.summary[gName]) state.summary[gName] = Array(20).fill('');
+  const trimmed = String(val).trim();
+  state.summary[gName][colIdx] = trimmed === '' ? '' : (isNaN(Number(trimmed)) ? trimmed : Number(trimmed));
+  saveState();
+  renderSummary();
+  renderDashboard();
+  renderTracking();
+  renderReport();
+}
+
+function resetSummaryData() {
+  if (!confirm('តើអ្នកពិតជាចង់សម្អាតលេខទិន្នន័យសរុបទាំងអស់មែនទេ?')) return;
+  state.summary = {};
+  saveState();
+  renderAll();
+  showToast('បានសម្អាតទិន្នន័យសរុបរួចរាល់!');
+}
+
+/* 6. TRACKING */
+function computeTrackingRows() {
+  return state.groups.map(g => {
+    const { leader } = getGroupMembers(g.group);
+    const arr = state.summary[g.group] || [];
+    let monthsDone = 0, sA = 0, sB = 0;
+    for (let m = 0; m < 10; m++) {
+      const va = arr[m*2], vb = arr[m*2+1];
+      if ((va !== undefined && va !== '') || (vb !== undefined && vb !== '')) monthsDone++;
+      if (!isNaN(Number(va)) && va !== '') sA += Number(va);
+      if (!isNaN(Number(vb)) && vb !== '') sB += Number(vb);
+    }
+    const status = monthsDone === 0 ? 'មិនទាន់បញ្ជូន' : (monthsDone >= 10 ? 'រួចរាល់ ១០០%' : 'កំពុងដំណើរការ');
+    return [g.group, g.table, leader ? leader.name : '—', g.freq, monthsDone, sA, sB, status];
+  });
+}
+
+function renderTracking() {
+  const rows = computeTrackingRows();
+  document.getElementById('trkTbody').innerHTML = rows.map(r => {
+    const badgeCls = r[4] === 0 ? 'badge-daily' : (r[4] >= 10 ? 'badge-monthly' : 'badge-weekly');
+    return `<tr>
+      <td class="ctr" style="font-weight:700;">${escapeHtml(r[0])}</td>
+      <td class="ctr">${escapeHtml(r[1])}</td>
+      <td>${escapeHtml(r[2])}</td>
+      <td class="ctr">${escapeHtml(r[3])}</td>
+      <td class="ctr" style="font-weight:700;">${r[4]} / 10</td>
+      <td class="ctr">${r[5]}</td>
+      <td class="ctr">${r[6]}</td>
+      <td class="ctr"><span class="badge ${badgeCls}">${escapeHtml(r[7])}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+/* 7. SCHOOL REPORT */
+function renderReport() {
+  const sel = document.getElementById('repMonthSelect').value;
+  const periodLabel = sel === 'all' ? 'ប្រចាំឆ្នាំសិក្សា ២០២៦-២០២៧ (ខែវិច្ឆិកា – ខែសីហា)' : `ប្រចាំខែ ${MONTHS[Number(sel)]} ឆ្នាំសិក្សា ២០២៦-២០២៧`;
+  const mIdxs = sel === 'all' ? MONTHS.map((_, i) => i) : [Number(sel)];
+  const tName = document.getElementById('repTeacherName').value.trim() || '...............................';
+  const pName = document.getElementById('repPrincipalName').value.trim() || '...............................';
+
+  const male = state.students.filter(s => s.gender === 'ប្រុស').length;
+  const female = state.students.filter(s => s.gender === 'ស្រី').length;
+  const pass = state.students.filter(s => ['A','B','C','D'].includes(s.grade)).length;
+
+  const rowsHtml = state.groups.map(g => {
+    const { leader } = getGroupMembers(g.group);
+    const arr = state.summary[g.group] || [];
+    let sA = 0, sB = 0;
+    mIdxs.forEach(mi => {
+      if (!isNaN(Number(arr[mi*2])) && arr[mi*2] !== '') sA += Number(arr[mi*2]);
+      if (!isNaN(Number(arr[mi*2+1])) && arr[mi*2+1] !== '') sB += Number(arr[mi*2+1]);
+    });
+    return `<tr>
+      <td class="ctr">${escapeHtml(g.table)}</td>
+      <td>${escapeHtml(g.section)}</td>
+      <td>${escapeHtml(g.indA)}</td>
+      <td class="ctr" style="font-weight:700;">${sA}</td>
+      <td>${escapeHtml(g.indB)}</td>
+      <td class="ctr" style="font-weight:700;">${sB}</td>
+      <td>${escapeHtml(leader ? leader.name : '—')}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('reportArea').innerHTML = `
+    <div class="a4-head">
+      <p style="font-weight:700;">ព្រះរាជាណាចក្រកម្ពុជា • ជាតិ សាសនា ព្រះមហាក្សត្រ</p>
+      <h2>ឧបសម្ព័ន្ធ ៣.១ ៖ របាយការណ៍សង្ខេបតារាង ១៥ បូក ៥ — ថ្នាក់ទី 9B</h2>
+      <p>អនុវិទ្យាល័យសូទិព្វ • ${periodLabel}</p>
+      <p>សិស្សសរុប៖ <strong>${state.students.length} នាក់</strong> (ប្រុស ${male}, ស្រី ${female}) • ជាប់មធ្យមភាគ A–D៖ <strong>${pass} នាក់</strong></p>
+    </div>
+    <table class="a4-table">
+      <thead>
+        <tr>
+          <th style="width:76px;">តារាង</th>
+          <th style="width:94px;">ផ្នែក</th>
+          <th>សូចនាករ (ក)</th>
+          <th style="width:58px;">សរុប ក</th>
+          <th>សូចនាករ (ខ)</th>
+          <th style="width:58px;">សរុប ខ</th>
+          <th style="width:120px;">ប្រធានក្រុម</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+    <div class="sig-row">
+      <div><strong>ប្រធានក្រុមប្រឹក្សាសិស្ស</strong><div class="sig-space"></div><div>...............................</div></div>
+      <div><strong>គ្រូបន្ទុកថ្នាក់ទី 9B</strong><div class="sig-space"></div><div>${escapeHtml(tName)}</div></div>
+      <div><strong>បានឃើញ និងឯកភាព (នាយក/នាយិកា)</strong><div class="sig-space"></div><div>${escapeHtml(pName)}</div></div>
+    </div>`;
+}
+
+/* CSV & BACKUP */
+function downloadBlob(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+
+function downloadCSV(filename, rows) {
+  const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g,'""')}"`).join(',')).join('\n');
+  downloadBlob(filename, csv, 'text/csv;charset=utf-8;');
+}
+
+function exportStudentsCSV() {
+  downloadCSV('បញ្ជីសិស្ស_9B.csv', [['ល.រ','អត្តលេខ','គោត្តនាម និងនាម','ភេទ','ពិន្ទុខែចុងក្រោយ','និទ្ទេស','ក្រុមទទួលខុសត្រូវ (Auto)','តួនាទីក្នុងក្រុម (Auto)'],
+    ...state.students.map(s => [s.no, s.id, s.name, s.gender, s.score, s.grade, s.group, s.role])]);
+}
+function exportGroupsCSV() {
+  downloadCSV('ឧបសម្ព័ន្ធ_១.១_ក្រុម១៥+៥.csv', [['ក្រុម','តារាង','ផ្នែក','ភារកិច្ចរបស់ក្រុមសិស្ស','កាលកំណត់','ប្រធានក្រុម (Auto)','សមាជិកក្រុម (Auto)','ចំនួននាក់'],
+    ...state.groups.map(g => {
+      const { list, leader, members } = getGroupMembers(g.group);
+      return [g.group, g.table, g.section, g.duty, g.freq, leader ? `${leader.name} (${leader.grade})` : '', members.map(m => m.name).join(' , '), list.length];
+    })]);
+}
+function exportSummaryCSV() {
+  const hdr = ['ក្រុម','តារាង','សូចនាករ (ក)','សូចនាករ (ខ)'];
+  MONTHS.forEach(m => { hdr.push(m + '/ក', m + '/ខ'); });
+  downloadCSV('ទិន្នន័យសរុប_១៥+៥.csv', [hdr, ...state.groups.map(g => [g.group, g.table, g.indA, g.indB, ...(state.summary[g.group] || Array(20).fill(''))])]);
+}
+function exportTrackingCSV() {
+  downloadCSV('ឧបសម្ព័ន្ធ_២.១_តាមដានក្រុម.csv', [['ក្រុម','តារាង','ប្រធានក្រុម','កាលកំណត់','ខែបានបញ្ជូន (/១០)','សរុប (ក)','សរុប (ខ)','ស្ថានភាព'], ...computeTrackingRows()]);
+}
+function exportBackupJSON() {
+  downloadBlob('table_15_plus_5_backup.json', JSON.stringify(state, null, 2), 'application/json;charset=utf-8;');
+  showToast('បានទាញយកឯកសារ Backup JSON!');
+}
+function importBackupJSON(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (!Array.isArray(parsed.students) || !Array.isArray(parsed.groups)) throw new Error('ទម្រង់ JSON មិនត្រឹមត្រូវ');
+      state = { students: parsed.students, groups: parsed.groups, summary: parsed.summary || {}, a4Checks: parsed.a4Checks || {} };
+      saveState();
+      renderAll();
+      showToast(`Restore ជោគជ័យ៖ សិស្ស ${state.students.length} នាក់!`);
+    } catch (err) {
+      alert('មិនអាច Restore JSON បានទេ៖ ' + err.message);
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+  ev.target.value = '';
+}
+
+/* GOOGLE SHEET SYNC */
+function getValidGsUrl() {
+  const url = (localStorage.getItem(GS_URL_KEY) || '').trim();
+  if (!url) return '';
+  if (!url.startsWith('https://script.google.com/')) {
+    alert('Web App URL មិនត្រឹមត្រូវទេ — សូមប្រើតំណភ្ជាប់ចេញពី Apps Script Deploy (ចាប់ផ្តើមដោយ https://script.google.com/macros/s/.../exec)');
+    return '';
+  }
+  return url;
+}
+
+function saveGsUrl() {
+  const url = document.getElementById('gsUrlInput').value.trim();
+  if (url && !url.startsWith('https://script.google.com/')) {
+    return alert('សូមបញ្ចូល Web App URL ពី Apps Script (ចាប់ផ្តើមដោយ https://script.google.com/macros/s/.../exec)!');
+  }
+  localStorage.setItem(GS_URL_KEY, url);
+  updateSyncStatus(!!url, url ? 'បានភ្ជាប់ URL Sheet' : 'រក្សាទុកក្នុង Browser');
+  showToast(url ? 'បានរក្សាទុក Web App URL!' : 'បានលុប URL រួចរាល់!');
+}
+
+function copyAppsScript() {
+  navigator.clipboard.writeText(APPS_SCRIPT_CODE)
+    .then(() => showToast('បានចម្លងកូដ Code.gs!'))
+    .catch(() => alert('សូមជ្រើសរើស និងចម្លងកូដដោយដៃ។'));
+}
+
+async function pullFromSheet(silent = false) {
+  const url = getValidGsUrl();
+  if (!url) {
+    if (!silent) { openModal('gsModal'); showToast('សូមបញ្ចូល Web App URL ជាមុន!'); }
+    return;
+  }
+  updateSyncStatus(false, 'កំពុងទាញទិន្នន័យ...');
+  try {
+    const apiUrl = url + (url.includes('?') ? '&' : '?') + 'mode=json&_t=' + Date.now();
+    const res = await fetch(apiUrl);
+    const text = await res.text();
+    if (text.trim().startsWith('<')) {
+      throw new Error('URL នេះត្រឡប់មកជា HTML ជំនួស JSON — សូមពិនិត្យថាអ្នកបាន Deploy Web App ដោយជ្រើស "Who has access: Anyone" និងប្រើតំណ /exec។');
+    }
+    const data = JSON.parse(text);
+    if (!data.ok) throw new Error('ទម្រង់ទិន្នន័យមិនត្រឹមត្រូវ');
+    if (Array.isArray(data.students) && data.students.length) state.students = data.students;
+    if (Array.isArray(data.groups) && data.groups.length) state.groups = data.groups;
+    if (data.summary) state.summary = data.summary;
+    saveState();
+    renderAll();
+    updateSyncStatus(true, 'ទាញទិន្នន័យជោគជ័យ');
+    if (!silent) showToast(`ទាញបានសិស្ស ${state.students.length} នាក់ និងក្រុម ${state.groups.length} ក្រុម!`);
+  } catch (err) {
+    updateSyncStatus(false, 'បរាជ័យក្នុងការទាញ');
+    if (!silent) alert('មិនអាចទាញទិន្នន័យបានទេ៖ ' + err.message);
+  }
+}
+
+async function pushToSheet() {
+  const url = getValidGsUrl();
+  if (!url) { openModal('gsModal'); return showToast('សូមបញ្ចូល Web App URL ជាមុន!'); }
+  if (state.students.length === 0 && !confirm('បញ្ជីសិស្សកំពុងទទេ — តើអ្នកចង់បញ្ជូនតែទិន្នន័យសរុប (ដោយមិនលុបឈ្មោះសិស្សចាស់ក្នុង Sheet) ឬ?')) {
+    return;
+  }
+  updateSyncStatus(false, 'កំពុងបញ្ជូនទិន្នន័យ...');
+  const total = state.students.length;
+  const male = state.students.filter(s => s.gender === 'ប្រុស').length;
+  const female = state.students.filter(s => s.gender === 'ស្រី').length;
+  const pass = state.students.filter(s => ['A','B','C','D'].includes(s.grade)).length;
+  const dashboard = [
+    ['សូចនាករ (អនុវិទ្យាល័យសូទិព្វ — ថ្នាក់ទី 9B)', 'តម្លៃ'],
+    ['សិស្សសរុប', total], ['ប្រុស', male], ['ស្រី', female],
+    ['សិស្សជាប់ (A–D)', pass], ['ចំនួនក្រុម', state.groups.length],
+    ...['A','B','C','D','E'].map(g => [`និទ្ទេស ${g}`, state.students.filter(s => s.grade === g).length])
+  ];
+  const reportRows = [['តារាង','ផ្នែក','សូចនាករ (ក)','សរុប ក','សូចនាករ (ខ)','សរុប ខ'],
+    ...state.groups.map(g => {
+      const arr = state.summary[g.group] || [];
+      let sA = 0, sB = 0;
+      for (let m = 0; m < 10; m++) {
+        if (!isNaN(Number(arr[m*2])) && arr[m*2] !== '') sA += Number(arr[m*2]);
+        if (!isNaN(Number(arr[m*2+1])) && arr[m*2+1] !== '') sB += Number(arr[m*2+1]);
+      }
+      return [g.table, g.section, g.indA, sA, g.indB, sB];
+    })];
+  try {
+    await fetch(url, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ students: state.students, groups: state.groups, summary: state.summary, tracking: computeTrackingRows(), dashboard, reportRows })
+    });
+    updateSyncStatus(true, 'បានបញ្ជូនទៅ Sheet រួចរាល់');
+    showToast('បានផ្ញើទិន្នន័យទៅ Google Sheet! (ចុច «⬇ ទាញពី Sheet» ដើម្បីផ្ទៀងផ្ទាត់)');
+  } catch (err) {
+    updateSyncStatus(false, 'បរាជ័យក្នុងការបញ្ជូន');
+    alert('មិនអាចបញ្ជូនទិន្នន័យបានទេ៖ ' + err.message);
+  }
+}
+
+initUI();
+</script>
+</body>
+</html>
