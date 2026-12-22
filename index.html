@@ -375,9 +375,12 @@
       .sig-space { height: 32px; }
     }
 
+    /* Print */
     @media print {
+      @page { size: A4 portrait; margin: 6mm 7mm; }
       body { background: #fff !important; font-size: 11px; }
-      .topbar, .nav-wrap, .no-print, .onboard-banner, .toast, .modal-backdrop { display: none !important; }
+      .topbar, .nav-wrap, .no-print, .toast, .modal-backdrop { display: none !important; }
+      .tab-panel.active { animation: none !important; }
       .container { margin: 0; padding: 0; max-width: none; }
       .card { border: none; box-shadow: none; padding: 0; margin: 0; }
       .a4-sheet { border: none; box-shadow: none; padding: 0; max-width: none; }
@@ -385,7 +388,133 @@
       .chk-box { width: 15px; height: 15px; font-size: 11px; }
       .chk-box.checked { background: #fff; color: #000; border-color: #000; }
       .a4-input { border: none; border-bottom: 1px dotted #64748B; }
-      @page { size: A4 portrait; margin: 10mm; }
+
+      /* បង្រួមគម្លាតតារាងសិស្ស សន្លឹកបោះពុម្ព_A4 ឱ្យសល់ត្រឹម ១ ទំព័រ (លើអេក្រង់រក្សាទំហំដដែល) */
+      #a4PrintArea {
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #a4PrintArea .a4-head {
+        padding-bottom: 4px !important;
+        margin-bottom: 4px !important;
+        border-bottom: 1.5px solid #1B365D !important;
+      }
+      #a4PrintArea .a4-head h2 {
+        font-size: 12px !important;
+        line-height: 1.2 !important;
+        margin: 0 0 2px !important;
+      }
+      #a4PrintArea .a4-head p {
+        font-size: 8.5px !important;
+        line-height: 1.2 !important;
+        margin: 1px 0 !important;
+      }
+      #a4PrintArea .a4-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 9px !important;
+        table-layout: fixed !important;
+      }
+      #a4PrintArea .a4-table thead {
+        display: table-header-group;
+      }
+      #a4PrintArea .a4-table tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      #a4PrintArea .a4-table th,
+      #a4PrintArea .a4-table td {
+        border: 1px solid #334155 !important;
+      }
+      #a4PrintArea .a4-table thead th {
+        padding: 2px 2px !important;
+        font-size: 8.5px !important;
+        line-height: 1.15 !important;
+        vertical-align: middle !important;
+      }
+      #a4PrintArea .a4-table thead th span {
+        display: block;
+        font-size: 7.5px !important;
+        line-height: 1.1 !important;
+        font-weight: 400 !important;
+      }
+      #a4PrintArea .a4-table thead th:nth-child(1) { width: 26px !important; }
+      #a4PrintArea .a4-table thead th:nth-child(2) { width: auto !important; }
+      #a4PrintArea .a4-table thead th:nth-child(3) { width: 34px !important; }
+      #a4PrintArea .a4-table thead th:nth-child(4),
+      #a4PrintArea .a4-table thead th:nth-child(5),
+      #a4PrintArea .a4-table thead th:nth-child(6),
+      #a4PrintArea .a4-table thead th:nth-child(7) {
+        width: 48px !important;
+        white-space: nowrap !important;
+      }
+      #a4PrintArea .a4-table thead th:nth-child(8),
+      #a4PrintArea .a4-table thead th:nth-child(9) { width: 108px !important; }
+      #a4PrintArea .a4-table tbody td {
+        padding: 1px 3px !important;
+        font-size: 9px !important;
+        line-height: 1.15 !important;
+        height: 15.5px !important;
+        vertical-align: middle !important;
+      }
+      #a4PrintArea .a4-table tbody td:nth-child(2) {
+        white-space: nowrap !important;
+        padding-left: 4px !important;
+        padding-right: 4px !important;
+      }
+      #a4PrintArea .chk-box {
+        display: flex !important;
+        margin: 0 auto !important;
+        width: 11.5px !important;
+        height: 11.5px !important;
+        font-size: 8.5px !important;
+        line-height: 1 !important;
+        border: 1px solid #334155 !important;
+        border-radius: 2px !important;
+        background: #fff !important;
+        color: #000 !important;
+      }
+      #a4PrintArea .chk-box.checked {
+        border-color: #000 !important;
+      }
+      #a4PrintArea .a4-input {
+        display: block !important;
+        margin: 0 auto !important;
+        width: 100% !important;
+        max-width: 78px !important;
+        height: 12.5px !important;
+        padding: 0 2px !important;
+        font-size: 8.5px !important;
+        line-height: 1.1 !important;
+        background: transparent !important;
+        border: none !important;
+        border-bottom: 1px dotted #64748B !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        -moz-appearance: textfield;
+      }
+      #a4PrintArea .a4-input::-webkit-inner-spin-button,
+      #a4PrintArea .a4-input::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+      #a4PrintArea .a4-table tfoot td {
+        padding: 2px 4px !important;
+        font-size: 8.5px !important;
+        line-height: 1.2 !important;
+      }
+      #a4PrintArea .sig-row {
+        margin-top: 8px !important;
+        gap: 10px !important;
+        font-size: 9px !important;
+        line-height: 1.2 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      #a4PrintArea .sig-space {
+        height: 32px !important;
+      }
     }
   </style>
 </head>
